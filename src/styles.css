@@ -1,0 +1,330 @@
+:root {
+  --ink: #1642c8;
+  --accent: #ffd54a;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+/* --- image loader --- */
+
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem 1rem;
+}
+
+.landing h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.dropzone {
+  width: min(32rem, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+  border: 2px dashed #d4d4d8;
+  border-radius: 10px;
+}
+
+.dropzone--active {
+  border-color: var(--ink);
+  background: #eef2ff;
+}
+
+.dropzone p {
+  margin: 0;
+  color: #52525b;
+}
+
+.dropzone-title {
+  font-weight: 600;
+  color: #18181b !important;
+}
+
+/* --- continue solving --- */
+
+.recent {
+  width: min(32rem, 100%);
+}
+
+.recent h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #52525b;
+}
+
+.recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.recent-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  font: inherit;
+  text-align: start;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.recent-card:hover {
+  border-color: var(--ink);
+}
+
+.recent-card img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #f4f4f5;
+  flex: none;
+}
+
+.recent-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.recent-meta strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.recent-meta span {
+  font-size: 0.8rem;
+  color: #71717a;
+}
+
+/* --- layout --- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+}
+
+.toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.toolbar input[type='number'] {
+  width: 4rem;
+  padding: 0.25rem 0.35rem;
+  font-size: 1rem;
+}
+
+.toolbar button {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  background: #fafafa;
+  cursor: pointer;
+}
+
+.toolbar button.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.toolbar button.finished {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+.toolbar button.ghost {
+  background: transparent;
+  color: #52525b;
+}
+
+.save-status {
+  margin-inline-start: auto;
+  font-size: 0.8rem;
+  color: #71717a;
+}
+
+.save-status--error {
+  color: #b91c1c;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.notice {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.notice button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+}
+
+.hint {
+  margin: 0;
+  max-width: 40rem;
+  text-align: center;
+  color: #52525b;
+  font-size: 0.9rem;
+}
+
+/* --- image + overlay --- */
+
+.stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.stage-inner {
+  position: relative;
+  line-height: 0;
+  touch-action: none;
+}
+
+.puzzle {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  user-select: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* --- calibration --- */
+
+.calibrator-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: rgba(22, 66, 200, 0.55);
+  stroke-width: 1;
+}
+
+.handle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+/* --- solving --- */
+
+.solve-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cell {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.cell--word {
+  background: rgba(22, 66, 200, 0.1);
+}
+
+.cell--active {
+  background: rgba(255, 213, 74, 0.45);
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+/* Invisible input that actually receives the keystrokes. */
+.capture-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px; /* keeps iOS from zooming on focus */
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}

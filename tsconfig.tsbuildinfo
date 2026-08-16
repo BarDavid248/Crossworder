@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/grid.ts","./src/main.tsx","./src/types.ts","./src/useautosave.ts","./src/useelementsize.ts","./src/components/gridcalibrator.tsx","./src/components/imageloader.tsx","./src/components/recentpuzzles.tsx","./src/components/solvelayer.tsx","./src/components/toolbar.tsx","./vite.config.ts"],"version":"5.9.3"}
